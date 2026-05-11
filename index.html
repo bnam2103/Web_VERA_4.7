@@ -1,0 +1,2635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <!-- Optional: override user auth backend (otherwise localhost = same origin; GitHub Pages = Worker below) -->
+  <meta name="vera-local-backend-origin" content="">
+  <title>VERA AI</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+
+<body>
+<!-- =========================
+     BACKGROUND VIDEO
+========================= -->
+<video
+  id="bg-video"
+  autoplay
+  muted
+  loop
+  playsinline
+>
+  <source src="background.mp4" type="video/mp4">
+</video>
+
+<!-- =========================
+     INTRO OVERLAY (TRAILER)
+========================= -->
+<div id="intro" class="intro">
+  <video
+    id="intro-video"
+    muted
+    playsinline
+    preload="metadata"
+    poster="vera_poster.jpg"
+  >
+    <source src="VERA_commercial_2.mp4" type="video/mp4">
+  </video>
+
+  <button id="enable-sound" class="intro-btn sound">
+    Watch the trailer
+  </button>
+
+  <button id="skip-intro" class="intro-btn skip">
+    Skip the trailer
+  </button>
+  <div class="intro-disclaimer">
+    <p>VERA is an ongoing personal research project.</p>
+    <p>The trailer highlights system concepts and interaction goals rather than a finished product.</p>
+  </div>
+</div>
+
+<div id="boot-loader" class="boot-loader">
+  <div class="boot-inner">
+    <div class="boot-label">Initializing VERA...</div>
+    <div class="boot-progress">
+      <div class="boot-bar" id="boot-bar"></div>
+    </div>
+    <div class="boot-percent" id="boot-percent">0%</div>
+    <div class="boot-note">
+      First launch from idle may take 10–30 seconds while the server wakes up.
+    </div>
+  </div>
+</div>
+
+<audio id="bg-music" loop preload="auto">
+  <source src="background-music.mp3" type="audio/mpeg">
+</audio>
+<!-- =========================
+     LANDING / HOME
+========================= -->
+<section id="home">
+
+  <!-- TOP NAV -->
+  <!-- TOP NAV -->
+  <nav class="top-nav">
+    <div class="nav-left">
+      <button class="nav-logo" id="nav-home" type="button">VERA</button>
+    </div>
+
+    <div class="nav-right">
+      <button
+        class="nav-link music-toggle"
+        id="music-toggle"
+        aria-label="Toggle background music"
+      >
+        MUSIC
+        <span class="music-indicator" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </span>
+      </button>
+      <button class="nav-link" id="nav-about-vera">About VERA</button>
+      <button class="nav-link" id="nav-about-me">About Me</button>
+      <button class="nav-link" id="nav-projects">My Other Projects</button>
+
+    </div>
+  </nav>
+
+  <header class="title-hero">
+    <h1 class="title-text">
+      VIRTUAL EXECUTIVE RESPONSE ASSISTANT
+    </h1>
+    <button id="launch-vera-home" class="home-launch-btn" type="button" aria-label="Launch VERA app">
+      Launch VERA
+    </button>
+
+    <div class="scroll-hint">↓</div>
+  </header>
+
+  <!-- HERO -->
+  <header class="hero" id="about-vera">
+    <div class="hero-split">
+
+      <div class="hero-left">
+        <button
+          id="enter-vera"
+          class="hero-label scroll-reveal"
+          aria-label="Enter VERA app"
+        >
+          ABOUT VERA
+        </button>
+      </div>
+
+      <div class="hero-right">
+        <h3 class="hero-headline">
+          <span id="typed-headline"></span>
+        </h3>
+
+        <p class="hero-text scroll-reveal">
+          VERA is a conversational AI that demonstrates real-time
+          speech recognition, reasoning, and voice synthesis. It listens,
+          understands, and responds through speech or actions (though mostly speech).
+          While inspired by fictional assistants like JARVIS from the Ironman series, 
+          VERA is designed as a human-in-the-loop system, with
+          user control and bounded capabilities.
+        </p>
+      </div>
+
+    </div>
+  </header>
+  <section id="vera-use-cases" class="vera-use-cases">
+  <div class="vera-use-cases-inner">
+    
+    <h2 class="vera-section-title soft type-title" data-text="How does VERA work?"></h2>
+
+
+    <div class="vera-use-cases-content">
+      
+      <div class="use-cases-layout">
+      <div class="use-cases-nav scroll-reveal delay-1">
+
+        <button class="use-case-btn" data-case="realtime">
+          🎙️ Real-time Conversation
+        </button>
+        <button class="use-case-btn" data-case="interrupt">
+          ⏸️ Interruptibility
+        </button>
+        <button class="use-case-btn" data-case="personalization">
+          🎨 Personalization
+        </button>
+        <button class="use-case-btn" data-case="actions">
+          ⚙️ System Actions
+        </button>
+      </div>
+
+      <div class="use-cases-panel use-cases-window scroll-reveal delay-2">
+
+        <div class="use-case-content" id="case-realtime">
+          <h3>Real-time Voice Processing</h3>
+          <p>
+            VERA lets you talk naturally and get spoken responses back in real time,
+            similar to a human conversation. Users can switch between continuous 
+            listening, push-to-talk, and keyboard mode depending on the environment.
+          </p>
+        </div>
+
+        <div class="use-case-content" id="case-interrupt">
+          <h3>Interruptibility</h3>
+          <p>
+            Users can interrupt VERA mid-response to correct, redirect, 
+            or add context. This creates a more fluid and natural conversational 
+            flow, similar to speaking with another person rather than a turn-based conversation.
+          </p>
+        </div>
+
+        <div class="use-case-content" id="case-personalization">
+          <h3>Personalization</h3>
+          <p>
+            VERA uses context like habits and preferences to give more helpful responses.
+            Personal data is planned to stay local on the user’s device.
+          </p>
+        </div>
+
+        <div class="use-case-content" id="case-actions">
+          <h3>Actions and Queries</h3>
+          <p>
+            VERA can answer utility questions like time, date, weather, countdowns, 
+            news, and stock prices through voice. For richer interactions, 
+            the prototype currently includes dedicated panels for news and music.
+          </p>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+  <section class="vera-log">
+  <div class="vera-log-inner">
+
+    <!-- MAIN COLLAPSE -->
+    <details class="patch-collapse">
+      <summary class="patch-main-title">
+        PATCH NOTES / DEV LOGS
+      </summary>
+
+      <!-- VERSION 1.0 -->
+      <details class="patch-version">
+        <summary>VERSION 1.0</summary>
+        <div class="patch-content">
+        <p class="vera-log-intro">
+          A usable conversational AI using speech as both input and output.
+          Turn-based interaction: user speaks → AI responds.
+          Transcriptions appear as chat bubbles in real time.
+        </p>
+
+        <p class="vera-log-stack">
+          <strong>Core Stack:</strong>
+          ASR (Whisper-large) · LLM (LLaMA 3.2) · TTS (fine-tuned)
+        </p>
+
+        <h3>Features / Implementations</h3>
+      <ul>
+        <li>Pause / Unpause via voice commands or physical button</li>
+        <li>Real-time time and date queries</li>
+        <li>Multi-user support via session-based history isolation</li>
+        <li>Feedback system (PC)</li>
+        <li>Responsive UI for mobile and desktop</li>
+        <li>Visible server health check</li>
+        <li>
+          Two personas:
+          <ul>
+            <li><strong>Default (LLaMA 3.2)</strong>: task-oriented</li>
+            <li><strong>JARVIS</strong>: conversational and affirming</li>
+          </ul>
+        </li>
+        <li>Balanced, informative UX</li>
+      </ul>
+
+      <h3>Issues Fixed</h3>
+      <ul>
+        <li>
+          Audio robustness using layered filtering:
+          ZCR, RMS volume threshold, VAD, ASR confidence
+        </li>
+        <li>
+          Prevented empty or accidental audio from entering history
+        </li>
+        <li>
+          GPU concurrency handling via module-level locking
+          (ASR / LLM / TTS)
+        </li>
+        <li>
+          Edge-case protections:
+          feedback limits, max users, hidden tunnel name,
+          capped history (40 messages), idle session cleanup
+        </li>
+        <li>
+          Privacy improvement:
+          no user audio saved locally;
+          transcriptions only logged temporarily for debugging (will be removed in future)
+        </li>
+      </ul>
+      </div>
+      </details>
+      <hr />
+      <details class="patch-version">
+        <summary>VERSION 2.0</summary>
+        <div class="patch-content">
+      <p class="vera-log-intro">
+        This version focuses on making interaction with VERA feel more natural, flexible, 
+        and intentional. Building on the stable voice pipeline from Version 1.0, 
+        this release expands input modes, extends actions (e.g., news summaries, weather checks),
+        introduces early interruptibility and conversational pacing strategies, and begins deeper persona refinement.
+      </p>
+      <h3>Features / Implementations</h3>
+      <ul>
+        <li><strong>Expanded Actions</strong>: current news summaries and weather checks, alongside a restructured intent classification pipeline to separate actionable queries from free-form generation</li>
+        <li>
+          <strong>Natural Conversation (Early Strategies; Continuous Listening):</strong>
+          <ul>
+            <li><strong>Interruptibility</strong> enabled via concurrent audio recording and explicit microphone state management</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Persona Optimization and Personalization:</strong>
+          increased wit and dry humor, tailored to user behavior patterns via JSON-based prompt-level personalization injection 
+        </li>
+      </ul>  
+      <h3>Presentation</h3>
+        <ul>
+          <li>
+            <strong>Trailer Concept:</strong>
+            all-caps typography, Alan Watts narration, All Caps – MF DOOM instrumental
+          </li>
+          <li>
+            <strong>Main page UI:</strong>
+            smoother animations, simplified layout, scroll-based explanation
+          </li>
+        </ul>
+      <h3>Quality of Life Improvements / Issues Fixed</h3>
+        <ul>
+          <li>
+              <strong>More User Inputs</strong>: 
+              <ul>
+                <li><strong>Push-to-Talk Button:</strong> mainly used in a noisy environments. This ensures so each speech input is properly isolated and more intentional</li>
+                <li><strong>Keyboard Input:</strong> mainly used in a environment where users cannot speak</li>
+              </ul>
+            </li>
+          <li>
+            Reduced latency by adjusting LLM parameters
+          </li>  
+        </ul>
+        </div>
+      </details>
+      <hr />
+      <details class="patch-version">
+        <summary>VERSION 2.5</summary>
+        <div class="patch-content">
+      <p class="vera-log-intro">
+        Version 2.5 is a refinement release mainly focused on
+        <strong>response reliability, latency reduction, and conversational correctness</strong>.
+        Rather than introducing new features, this version addresses
+        systemic weaknesses observed during extended testing.
+      </p>
+
+      <h3>Key Improvements</h3>
+      <ul>
+        <li>
+          <strong>Hallucination Reduction via Confidence Gating:</strong>
+          introduced a confidence-aware filter that reroutes
+          low-confidence generations, significantly reducing incorrect outputs
+          during ambiguous queries
+        </li>
+        <li>
+          <strong>Interruptibility Latency Reduction:</strong>
+          restructured frontend audio handling and interrupt detection logic to
+          reduce delay when users interject mid-response
+        </li>
+        <li>
+          <strong>Improved Response Quality:</strong>
+          upgraded the LLM backend to a higher-quality model (Qwen2.5-3B-Instruct), alllowing a
+          more coherent reasoning and improved conversational tone
+        </li>
+      </ul>
+      </div>
+      </details>
+      <hr />
+      <details class="patch-version">
+        <summary>VERSION 3.0</summary>
+        <div class="patch-content">
+      <p class="vera-log-intro">
+        Version 3.0 is a major upgrade focused on deeper conversational awareness and
+        stronger action handling.
+        This release improves multi-turn reasoning, ambiguity handling, and side-panel support.
+      </p>
+
+      <h3>Core Intelligence Upgrades</h3>
+      <ul>
+        <li><strong>Improved instruction tuning and model routing:</strong> expanded instructions and updated LLM model usage for stronger response quality</li>
+        <li><strong>Multi-turn awareness and ambiguity handling:</strong> VERA now tracks follow-up intent more reliably and responds better when user requests are underspecified</li>
+        <li><strong>Deeper follow-up structure:</strong> follow-up requests were added and the request pipeline was reworked to support more natural continuation across turns</li>
+        <li><strong>Intent and action refactor:</strong> `intent_router` and system action handling were restructured for cleaner routing and more reliable execution</li>
+      </ul>
+
+      <h3>Admin, User, and Query Features</h3>
+      <ul>
+        <li><strong>Admin and user implementation:</strong> added clearer separation for privileged and standard interaction paths</li>
+        <li><strong>News system expansion:</strong> introduced two news modes, <strong>BBC</strong> and <strong>SERPER</strong>, with broader support for general and breaking-news requests</li>
+        <li><strong>Financial information support:</strong> added quote retrieval and finance-context handling for market-related requests</li>
+      </ul>
+
+      <h3>UI and Interaction Enhancements</h3>
+      <ul>
+        <li><strong>Side panel upgrade:</strong> supports images, video links, and stock-price charts for richer response presentation</li>
+        <li><strong>News split-screen view:</strong> introduced a dedicated split-screen experience for news-related results</li>
+        <li><strong>Waveform improvement:</strong> changed the visualizer to use frequency bins for more accurate motion</li>
+        <li><strong>Mute control update:</strong> added mute support as part of the voice interaction workflow</li>
+        <li><strong>General UI fixes:</strong> resolved several interface issues and smoothed interaction behavior</li>
+      </ul>
+
+      <h3>Latency and Conversation Flow</h3>
+      <ul>
+        <li><strong>Faster interruption response:</strong> reduced the interruption window to 500ms for quicker turn-taking</li>
+      </ul>
+      </div>
+      </details>
+      <hr />
+      <details class="patch-version">
+        <summary>VERSION 4.0</summary>
+        <div class="patch-content">
+      <p class="vera-log-intro">
+        Version 4.0 focuses on work-focused usability and command-driven workflow expansion.
+        This release adds music querying, a dedicated music panel, and a hidden Work mode that
+        is now activated by command instead of a visible UI toggle.
+      </p>
+
+      <h3>New Features</h3>
+      <ul>
+        <li><strong>Music query support:</strong> voice and text routing now support direct music requests inside the main interaction flow</li>
+        <li><strong>Music panel added:</strong> a dedicated panel was introduced for music-focused controls and results while staying inside the same workspace</li>
+        <li><strong>Hidden Work mode (command-activated):</strong> Work mode is now intentionally hidden from the physical UI and is activated through command only</li>
+      </ul>
+
+      <h3>Work Mode (Reference Layout)</h3>
+      <ul>
+        <li><strong>Multi-panel workspace:</strong> designed as a comprehensive UI for focused execution</li>
+        <li><strong>Checklist system:</strong> planning-oriented checklist flow with add/remove/update commands, persistent memory, and subsection support</li>
+        <li><strong>Reasoning space:</strong> supports file uploads, special routing, advanced models, multi-thread behavior, and image input</li>
+        <li><strong>Queue-based keyboard flow:</strong> keyboard requests can be queued for smoother multi-request handling</li>
+      </ul>
+
+      <h3>Quality of Life Improvements</h3>
+      <ul>
+        <li><strong>ASR accuracy improvements:</strong> speech recognition tuning was refined for better transcript reliability</li>
+        <li><strong>Settings adaptability:</strong> additional settings controls were added to improve runtime flexibility and user adaptation</li>
+      </ul>
+      </div>
+      </details>
+      <hr />
+      <details class="patch-version">
+        <summary>VERSION BMO</summary>
+        <div class="patch-content">
+          <p class="vera-log-intro">
+            <strong>BMO</strong> adds a dedicated character page with an <strong>SVG-driven mouth</strong> that
+            reacts while TTS plays. The face isn’t tied to parsing the words on screen; it follows the
+            <strong>audio</strong> (loudness and short-term energy) so motion feels aligned with
+            <strong>prosody</strong> (syllables and pauses), not the literal phrase.
+          </p>
+
+          <h3>Emotion / mouth (SVG)</h3>
+          <ul>
+            <li>
+              <strong>Three discrete states</strong> (instant cuts, no smooth morph):
+              <strong>idle</strong> (stroke smile only),
+              <strong>surprised</strong> (rounded “O” mouth),
+              <strong>happy</strong> (open mouth: cavity, teeth band, tongue).
+            </li>
+            <li>
+              <strong>While <code>#bmo-audio</code> is playing,</strong> Web Audio analysis updates
+              <code>data-bmo-tts-emotion</code> on the smile SVG so CSS can show the right layer.
+            </li>
+            <li>
+              <strong>Styling tweaks:</strong> thicker outline on filled happy/surprised shapes vs the idle smile;
+              teeth nudged up to meet the cavity “roof.”
+            </li>
+          </ul>
+
+          <h3>Layout</h3>
+          <ul>
+            <li>
+              <strong>Phone / narrow screens:</strong> the side <strong>chat log column is hidden</strong> so the view
+              centers on the character and input dock (messages still attach in the DOM for the app).
+            </li>
+          </ul>
+
+          <h3>Reference</h3>
+          <ul>
+            <li><code>bmo-emotions-test.html</code> - standalone layout check for the three mouth slots.</li>
+          </ul>
+        </div>
+      </details>
+
+    </details>
+
+    </div>
+  </section>
+  <!-- =========================
+        HERO — ABOUT ME
+    ========================= -->
+  <header class="hero" id="about-me">
+    <div class="hero-split about-me-layout">
+
+      <!-- LEFT: LABEL (CLICKABLE) + TEXT -->
+      <div class="hero-left about-me-text">
+        <a
+          href="https://www.linkedin.com/in/nam-nguyen-0aa9102a9/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="about-me-label pulse"
+          aria-label="Open LinkedIn profile"
+        >
+          ABOUT ME
+        </a>
+
+        <p class="hero-text">
+          My name is Nam. I'm a third-year undergraduate student majoring in Data Science
+          at the University of California, Irvine. Over the past few years, I have developed a strong
+          interest in machine learning and artificial intelligence, which led me to participate
+          in Kaggle competitions and work on transformer models. These experiences ultimately
+          brought me to this project VERA. My goal with VERA is to build a functional conversational
+          AI that integrates modern machine learning techniques with software engineering best 
+          practices to deliver a seamless user experience.
+        </p>
+      </div>
+
+      <!-- RIGHT: PHOTO SPACE -->
+      <div class="hero-right about-me-media">
+        <img
+          src="me.jpg"
+          alt="Nam Nguyen"
+          class="about-me-photo"
+        >
+      </div>
+
+    </div>
+  </header>
+
+  <!-- =========================
+        HERO — OTHER PROJECTS
+    ========================= -->
+  <header class="hero" id="other-projects">
+    <div class="other-projects-wrap">
+
+      <!-- CLICKABLE SECTION TITLE -->
+      <a
+        href="https://github.com/bnam2103"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="other-projects-title pulse"
+        aria-label="Open GitHub profile"
+      >
+        MY OTHER PROJECTS
+      </a>
+
+      <!-- PROJECT LIST -->
+      <div class="projects-list">
+
+        <a
+          href="https://huggingface.co/nambn0321"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="project-item"
+        >
+          <h3>Transformer Models</h3>
+          <p>Experiments with transformer training pipelines, including custom collators and fine-tuning.</p>
+        </a>
+
+        <a
+          href="https://github.com/bnam2103/Kaggle_competitions"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="project-item"
+        >
+          <h3>Kaggle Competitions</h3>
+          <p>Applied ML projects focused on feature engineering and modeling.</p>
+        </a>
+
+        <a
+          href="https://github.com/bnam2103/Exploratory-Data-Analysis"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="project-item"
+        >
+          <h3>Data Analysis and Presentations</h3>
+          <p>
+            Data analyses exploring pricing, experience,
+            and predictive modeling across datasets.
+          </p>
+        </a>
+
+      </div>
+
+    </div>
+  </header>
+
+    <!-- =========================
+      HERO — CREDITS
+  ========================= -->
+  <header class="hero" id="credits">
+  <div class="hero-split reverse">
+
+    <!-- LEFT: CONTENT -->
+    <div class="hero-left hero-text-left">
+      <div class="credits-content">
+
+        <span class="credits-eyebrow">Credits</span>
+
+        <p class="credits-block">
+          <strong>Music</strong><br>
+          <em>Moog City</em> - C418
+        </p>
+
+        <p class="credits-block">
+          <strong>Trailer</strong><br>
+          Created and edited by me.<br>
+          <a
+            href="https://www.youtube.com/watch?v=apjsbT-B-VY"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="credits-link"
+          >
+            Watch trailer again here
+          </a>
+        </p>
+        <p class="credits-section">
+          <strong>Inspiration</strong><br>
+          Red Barrels - cinematic UI direction and tone.
+        </p>
+      </div>
+    </div>
+
+    </div>
+  </header>
+
+</section>
+
+<!-- =========================
+     VERA APP (classic mode)
+========================= -->
+<section id="vera-app" class="vera-app-shell" hidden>
+  <main class="chat-centered">
+    <div id="vera-guide" class="vera-guide">
+      <div class="guide-item guide-vera">
+        <div class="guide-arrow arrow-left">←</div>
+        <div class="guide-text">
+          Click here to learn more about the system.
+        </div>
+      </div>
+      <div class="guide-item guide-headset">
+        <div class="guide-arrow arrow-up">↑</div>
+        <div class="guide-text">
+          <strong>Continuous Listening</strong><br>
+          Works best in quiet environments for productivity. Only works when wears headset/airpods.
+        </div>
+      </div>
+      <div class="guide-item guide-ptt">
+        <div class="guide-arrow arrow-up">↑</div>
+        <div class="guide-text">
+          <strong>Push-to-Talk</strong><br>
+          Press to record. Press again to send.
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-header vera-app-header">
+      <div class="vera-header-left">
+        <button id="return-home-vera" class="nav-logo" type="button" aria-label="VERA">
+          <span class="vera-logo-text-stack" aria-hidden="true">
+            <span class="vera-logo-dim">VERA</span>
+            <span class="vera-logo-sweep">
+              <span class="vera-logo-solid">VERA</span>
+            </span>
+          </span>
+        </button>
+      </div>
+      <div class="vera-header-datetime" id="vera-header-datetime">
+        <svg class="vera-datetime-clock" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.75" />
+          <path d="M12 12V7M12 12h4.2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+        </svg>
+        <span class="vera-datetime-time" id="vera-datetime-time"></span>
+        <span class="vera-datetime-sep" aria-hidden="true"></span>
+        <span class="vera-datetime-date" id="vera-datetime-date"></span>
+      </div>
+      <div class="vera-header-right">
+        <button type="button" id="vera-user-sign-in" class="nav-logo vera-sign-in-nav" hidden>
+          SIGN IN
+        </button>
+        <button type="button" id="open-bmo-from-vera" class="nav-logo nav-logo-bmo">
+          BMO
+        </button>
+      </div>
+    </div>
+
+    <div class="vera-body-grid" id="vera-body-grid">
+      <aside class="vera-wm-left" id="vera-wm-left" aria-label="Music and checklist" data-wm-left-layout="split">
+        <div class="vera-wm-music-pane" id="vera-wm-music-pane">
+          <div class="vera-wm-pane-head">
+            <div class="vera-wm-pane-title">Music</div>
+            <div class="vera-wm-pane-head-actions">
+              <button type="button" class="vera-wm-pane-btn vera-wm-pane-expand" data-wm-pane="music" data-wm-pane-action="expand" aria-label="Expand music panel" title="Expand">+</button>
+              <button type="button" class="vera-wm-pane-btn vera-wm-pane-collapse" data-wm-pane="music" data-wm-pane-action="collapse" aria-label="Shrink music panel" title="Shrink">−</button>
+            </div>
+          </div>
+          <div class="vera-wm-music-body" id="vera-wm-music-body"></div>
+        </div>
+        <div class="vera-wm-checklist-pane" id="vera-wm-checklist-pane">
+          <div class="vera-wm-pane-head">
+            <div class="vera-wm-pane-title">Checklist</div>
+            <div class="vera-wm-pane-head-actions">
+              <button type="button" class="vera-wm-pane-btn vera-wm-pane-expand" data-wm-pane="checklist" data-wm-pane-action="expand" aria-label="Expand checklist panel" title="Expand">+</button>
+              <button type="button" class="vera-wm-pane-btn vera-wm-pane-collapse" data-wm-pane="checklist" data-wm-pane-action="collapse" aria-label="Shrink checklist panel" title="Shrink">−</button>
+            </div>
+          </div>
+          <div class="vera-wm-checklist-pane-body">
+          <div class="vera-wm-checklist-group vera-wm-checklist-group--ongoing">
+            <div class="vera-wm-checklist-ongoing-head" role="group" aria-label="Ongoing tasks">
+              <div class="vera-wm-checklist-subtitle vera-wm-checklist-subtitle--ongoing">Ongoing</div>
+              <button
+                type="button"
+                id="vera-wm-checklist-erase-all"
+                class="vera-wm-checklist-help-plan-btn vera-wm-checklist-erase-btn"
+                title="Remove all ongoing and completed checklist items"
+                aria-label="Erase entire checklist"
+              >
+                Erase
+              </button>
+              <button
+                type="button"
+                id="vera-wm-checklist-help-plan"
+                class="vera-wm-checklist-help-plan-btn"
+                title="Help me plan — send ongoing items to Reasoning"
+                aria-label="Help me plan"
+              >
+                Plan
+              </button>
+              <button
+                type="button"
+                id="vera-wm-checklist-sync-plan"
+                class="vera-wm-checklist-help-plan-btn"
+                title="Sync checklist from latest plan in Reasoning"
+                aria-label="Sync checklist from plan"
+              >
+                Sync
+              </button>
+            </div>
+            <span class="vera-wm-checklist-plan-hint" id="vera-wm-checklist-plan-hint" aria-live="polite"></span>
+            <div
+              id="vera-wm-checklist-sync-preview"
+              class="vera-wm-checklist-sync-preview"
+              hidden
+              aria-live="polite"
+            >
+              <div class="vera-wm-checklist-sync-preview-head">
+                <span class="vera-wm-checklist-sync-preview-title">Proposed checklist</span>
+                <span class="vera-wm-checklist-sync-preview-note">Based on latest plan</span>
+              </div>
+              <textarea
+                id="vera-wm-checklist-sync-preview-text"
+                class="vera-wm-checklist-sync-preview-text"
+                spellcheck="true"
+                readonly
+              ></textarea>
+              <div class="vera-wm-checklist-sync-actions">
+                <button type="button" id="vera-wm-checklist-sync-cancel" class="vera-wm-checklist-sync-btn">Cancel</button>
+                <button type="button" id="vera-wm-checklist-sync-edit" class="vera-wm-checklist-sync-btn">Edit</button>
+                <button type="button" id="vera-wm-checklist-sync-accept" class="vera-wm-checklist-sync-btn vera-wm-checklist-sync-btn--primary">Accept</button>
+              </div>
+            </div>
+            <div class="vera-wm-checklist-ongoing-wrap">
+              <div class="vera-wm-checklist-ongoing-scroll">
+                <ul class="vera-wm-checklist-ul" id="vera-wm-checklist-ongoing" aria-label="Ongoing checklist items"></ul>
+              </div>
+            </div>
+          </div>
+          <div class="vera-wm-checklist-group vera-wm-checklist-group--completed" id="vera-wm-checklist-completed-section" hidden>
+            <button
+              type="button"
+              class="vera-wm-checklist-completed-head"
+              id="vera-wm-checklist-completed-toggle"
+              aria-expanded="true"
+              aria-controls="vera-wm-checklist-completed-body"
+            >
+              <span class="vera-wm-checklist-completed-chevron" aria-hidden="true">▼</span>
+              <span class="vera-wm-checklist-completed-label">Completed</span>
+              <span class="vera-wm-checklist-completed-count" id="vera-wm-checklist-completed-count"></span>
+            </button>
+            <div class="vera-wm-checklist-completed-body" id="vera-wm-checklist-completed-body">
+              <ul class="vera-wm-checklist-ul" id="vera-wm-checklist-completed" aria-label="Completed checklist items"></ul>
+            </div>
+          </div>
+          </div>
+        </div>
+      </aside>
+      <section class="vera-wm-center" id="vera-wm-center" aria-label="Reasoning space">
+        <div class="vera-wm-reasoning-top">
+          <div class="vera-wm-pane-title">Reasoning</div>
+          <div class="vera-reasoning-tabs-strip">
+            <div class="vera-reasoning-tabs" id="vera-reasoning-tabs" role="tablist" aria-label="Reasoning spaces"></div>
+            <button
+              type="button"
+              id="vera-reasoning-tab-add"
+              class="vera-reasoning-tab-add"
+              aria-label="Add reasoning space (max 3)"
+              title="New space (max 3)"
+            >
+              +
+            </button>
+          </div>
+        </div>
+        <div class="vera-wm-reasoning-body-wrap">
+          <div class="vera-reasoning-tab-panels" id="vera-reasoning-tab-panels">
+            <div
+              class="vera-reasoning-tab-panel is-active"
+              id="vera-reasoning-tab-panel-0"
+              data-tab-index="0"
+              role="tabpanel"
+              aria-label="Panel 1"
+            >
+              <div class="vera-reasoning-scroll vera-reasoning-md-panel" id="vera-reasoning-md" aria-live="polite"></div>
+            </div>
+          </div>
+          <p class="vera-wm-empty-hint vera-wm-empty-hint--reasoning" aria-hidden="true">
+            Reasoning and step-by-step notes from the assistant will show here.
+          </p>
+        </div>
+        <div class="vera-reasoning-compose">
+          <button type="button" id="vera-reasoning-attach-btn" class="vera-reasoning-attach-btn" title="Attach one PDF or image (max 25MB)">
+            +
+          </button>
+          <input
+            type="file"
+            id="vera-reasoning-file"
+            class="vera-reasoning-file-input"
+            accept=".pdf,image/png,image/jpeg,image/jpg,image/webp"
+          />
+          <input
+            type="text"
+            id="vera-reasoning-input"
+            class="vera-reasoning-input"
+            placeholder="Message VERA (chat + optional Reasoning)…"
+            autocomplete="off"
+            spellcheck="true"
+          />
+          <div class="vera-reasoning-compose-actions">
+            <button type="button" id="vera-reasoning-cancel" class="vera-reasoning-cancel" hidden>
+              Cancel
+            </button>
+            <button type="button" id="vera-reasoning-send" class="vera-reasoning-send">
+              Send
+            </button>
+          </div>
+        </div>
+        <div class="vera-reasoning-attach-meta" id="vera-reasoning-attach-meta" aria-live="polite"></div>
+        <p class="vera-reasoning-typed-note">
+          VERA will speak aloud unless you mute (same behavior as Voice UI). In-app mute for typed replies is coming soon; for now use system volume or your device mute when you need silence.
+        </p>
+      </section>
+      <div class="vera-wm-right" id="vera-wm-right">
+    <div class="vera-wm-pane-title">Voice UI</div>
+    <div class="chat-main">
+      <div class="vera-wm-conversation-wrap">
+        <div class="conversation" id="vera-conversation"></div>
+        <p class="vera-wm-empty-hint vera-wm-empty-hint--voice" aria-hidden="true">
+          Conversation with VERA appears in this panel.
+        </p>
+      </div>
+      <aside id="vera-side-pane" class="side-pane" hidden></aside>
+    </div>
+
+    <div class="input-container">
+      <div class="ask-rotator" id="vera-ask-rotator" aria-live="polite"></div>
+      <button
+        id="vera-input-toggle"
+        class="input-toggle-btn"
+        title="Switch input mode"
+        type="button"
+      >
+        ⌨️
+      </button>
+      <div id="vera-voice-bar" class="input-bar">
+        <div class="mic-status">
+          <button id="vera-record" type="button" title="Voice input">🎧</button>
+          <span id="vera-status" class="status idle">Idle</span>
+        </div>
+        <div class="wave-container">
+          <canvas id="vera-waveform"></canvas>
+        </div>
+        <button id="vera-ptt" class="ptt-btn" type="button">🎙️</button>
+        <span
+          id="vera-server-status-inline"
+          class="server-status offline mobile-only"
+        >
+          🔴 Offline
+        </span>
+      </div>
+      <div id="vera-keyboard-bar" class="input-bar hidden">
+        <input
+          id="vera-text-input"
+          type="text"
+          placeholder="Type a message…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button id="vera-send-text" type="button" title="Send message">➤</button>
+      </div>
+    </div>
+      </div>
+    </div>
+
+    <audio id="vera-audio" preload="auto" crossorigin="anonymous"></audio>
+  </main>
+  <div class="vera-bottom-right-tools" aria-label="Quick tools">
+    <button
+      type="button"
+      id="vera-work-mode"
+      class="vera-work-mode-btn"
+      title="Toggle work mode"
+      aria-pressed="false"
+    >
+      Work
+    </button>
+    <button
+      type="button"
+      id="vera-productivity-mode"
+      class="productivity-mode-btn"
+      title="Productivity mode — music panel"
+    >
+      Music
+    </button>
+    <div id="vera-active-user-label" class="vera-active-user-label" hidden aria-live="polite"></div>
+  </div>
+  <div class="vera-bottom-left-tools" aria-label="Settings tools">
+    <button type="button" id="vera-settings-open" class="vera-settings-fab" title="Open settings">
+      Settings
+    </button>
+    <div class="bmo-mode-guide vera-mode-guide" aria-label="Input mode guide">
+      <button type="button" class="bmo-mode-guide-minimize" aria-label="Minimize input mode guide">-</button>
+      <button type="button" class="bmo-mode-guide-restore" aria-label="Expand input mode guide">☰</button>
+      <p><strong>🎧 Continuous Listening</strong><br>Best with headphones or AirPods so VERA's voice does not echo back into the mic.</p>
+      <p><strong>🎙️ Push-to-Talk</strong><br>Works without headphones. Press to speak, then VERA listens and responds one turn at a time.</p>
+      <p><strong>⌨️ Keyboard</strong><br>Type when voice is inconvenient, noisy, or unavailable.</p>
+    </div>
+  </div>
+</section>
+
+<section id="bmo-loading-screen" hidden>
+  <div class="bmo-loading-shell">
+    <div class="bmo-loading-card">
+      <div class="bmo-loading-title">
+        LOADING<span class="bmo-loading-dots" aria-hidden="true"></span>
+      </div>
+      <div class="bmo-loading-track">
+        <div class="bmo-loading-bar"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="bmo-page" class="bmo-page" hidden>
+  <main class="bmo-shell chat-centered">
+    <div id="bmo-guide" class="vera-guide">
+      <div class="guide-item guide-vera">
+        <div class="guide-arrow arrow-left">←</div>
+        <div class="guide-text">
+          Click here to learn more about the system.
+        </div>
+      </div>
+      <div class="guide-item guide-headset">
+        <div class="guide-arrow arrow-up">↑</div>
+        <div class="guide-text">
+          <strong>Continuous Listening</strong><br>
+          Works best in quiet environments for productivity. Only works when wears headset/airpods.
+        </div>
+      </div>
+      <div class="guide-item guide-ptt">
+        <div class="guide-arrow arrow-up">↑</div>
+        <div class="guide-text">
+          <strong>Push-to-Talk</strong><br>
+          Press to record. Press again to send.
+        </div>
+      </div>
+    </div>
+
+    <div class="bmo-body-row">
+      <aside class="bmo-chat-log" aria-label="Chat log">
+        <div class="bmo-chat-log-inner">
+          <div class="bmo-chat-log-head">
+            <span class="bmo-chat-log-head-label">Session</span>
+            <span class="bmo-chat-log-head-title">Chat log</span>
+          </div>
+          <div
+            class="conversation bmo-chat-log-conversation"
+            id="bmo-conversation"
+          ></div>
+        </div>
+      </aside>
+      <div class="bmo-center-column">
+        <div class="chat-header bmo-chat-header">
+          <button id="return-home" class="nav-logo bmo-home-btn" type="button">
+            VERA
+          </button>
+        </div>
+
+        <div class="bmo-stage">
+          <div class="bmo-character-frame">
+            <div class="bmo-screen-shell">
+              <div class="bmo-screen">
+                <div class="bmo-face" aria-hidden="true">
+                  <div class="bmo-eyes">
+                    <svg
+                      class="bmo-eye"
+                      viewBox="-11 -16 22 32"
+                      width="34"
+                      height="48"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <ellipse cx="0" cy="0" rx="11" ry="16" fill="#1d2035">
+                        <animate
+                          attributeName="ry"
+                          values="16;16;0.9;16;16"
+                          dur="4s"
+                          repeatCount="indefinite"
+                          keyTimes="0;0.1;0.16;0.22;1"
+                          keySplines="0 0 1 1; 0.4 0 0.6 1; 0.4 0 0.6 1; 0 0 1 1"
+                          calcMode="spline"
+                        />
+                      </ellipse>
+                    </svg>
+                    <svg
+                      class="bmo-eye"
+                      viewBox="-11 -16 22 32"
+                      width="34"
+                      height="48"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <ellipse cx="0" cy="0" rx="11" ry="16" fill="#1d2035">
+                        <animate
+                          attributeName="ry"
+                          values="16;16;0.9;16;16"
+                          dur="4s"
+                          repeatCount="indefinite"
+                          keyTimes="0;0.1;0.16;0.22;1"
+                          keySplines="0 0 1 1; 0.4 0 0.6 1; 0.4 0 0.6 1; 0 0 1 1"
+                          calcMode="spline"
+                        />
+                      </ellipse>
+                    </svg>
+                  </div>
+                  <div class="bmo-smile-wrap">
+                <!--
+                  Idle = stroke smile below. Filled mouth (TTS only) — saved coords for later:
+                  cavity: M 20.5 21.5 C 20.5 13.8 37 11.2 64 11.2 C 91 11.2 107.5 13.8 107.5 21.5
+                    C 107.5 33.8 95.5 46.2 64 47.2 C 32.5 46.2 20.5 33.8 20.5 21.5 Z (#1a5f46)
+                  teeth: upper curve ~y11.35 at center (touches cavity roof); band to 23.4 (#f7fffb)
+                  tongue: ellipse cx=64 cy=38.8 rx=12.5 ry=6.8 (#5fbf7e)
+                -->
+                <svg
+                  class="bmo-smile"
+                  id="bmo-smile-svg"
+                  viewBox="0 0 128 56"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <g transform="translate(64 15)">
+                    <g class="bmo-mouth-track bmo-mouth-track--happy">
+                      <!-- One translate(-64 -15) undoes outer translate(64 15) for paths drawn in viewBox coords (stroke smile + filled mouth). -->
+                      <g transform="translate(-64 -15)">
+                        <g class="bmo-mouth-inner" id="bmo-mouth-vis">
+                          <g class="bmo-mouth-layer bmo-mouth-layer--happy">
+                            <path
+                              fill="#1a5f46"
+                              d="M 20.5 21.5 C 20.5 13.8 37 11.2 64 11.2 C 91 11.2 107.5 13.8 107.5 21.5 C 107.5 33.8 95.5 46.2 64 47.2 C 32.5 46.2 20.5 33.8 20.5 21.5 Z"
+                            />
+                            <path
+                              fill="#f7fffb"
+                              d="M 25.5 16.2 C 25.5 12.5 40 11.35 64 11.35 C 88 11.35 102.5 12.5 102.5 16.2 L 102.5 23.4 L 25.5 23.4 Z"
+                            />
+                            <ellipse
+                              class="bmo-mouth-tongue"
+                              cx="64"
+                              cy="38.8"
+                              rx="12.5"
+                              ry="6.8"
+                              fill="#5fbf7e"
+                            />
+                          </g>
+                          <g class="bmo-mouth-layer bmo-mouth-layer--surprised">
+                            <ellipse
+                              cx="64"
+                              cy="29"
+                              rx="14"
+                              ry="17"
+                              fill="#1a5f46"
+                            />
+                          </g>
+                        </g>
+                        <path
+                          class="bmo-smile-path"
+                          d="M 11 13.5 C 44 26.5 78 25.8 117 13.6"
+                          stroke="#232750"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </g>
+                    </g>
+                    <!-- Sad TTS track (emotion test slots 4–6), toggled via data-bmo-tts-face-track="sad" -->
+                    <g class="bmo-mouth-track bmo-mouth-track--sad" aria-hidden="true">
+                      <g transform="translate(-64 -15)">
+                        <!-- Slot 4: idle frown — original stroke size (not scaled). -->
+                        <path
+                          class="bmo-sad-smile-path"
+                          d="M 11 28.5 C 44 15.5 78 16.2 117 28.4"
+                          stroke="#232750"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <!-- Slots 5–6: surprised O + worried bean — scaled up for readability. -->
+                        <g class="bmo-sad-mouth-scale" transform="translate(64 28) scale(1.4) translate(-64 -28)">
+                        <g class="bmo-sad-mouth-inner" id="bmo-sad-mouth-vis">
+                          <g class="bmo-sad-mouth-layer bmo-sad-mouth-layer--worried">
+                            <g transform="translate(64 31) scale(0.33)">
+                              <defs>
+                                <clipPath id="bmo-sad-worried-clip">
+                                  <path
+                                    d="M -48 6 C -48 -14 -26 -32 0 -30 C 26 -32 48 -14 48 6 C 48 22 28 36 14 32 Q 0 20 -14 32 C -28 36 -48 22 -48 6 Z"
+                                  />
+                                </clipPath>
+                              </defs>
+                              <path
+                                fill="#1a5f46"
+                                stroke="#0a0a0a"
+                                stroke-width="4"
+                                stroke-linejoin="round"
+                                paint-order="stroke fill"
+                                d="M -48 6 C -48 -14 -26 -32 0 -30 C 26 -32 48 -14 48 6 C 48 22 28 36 14 32 Q 0 20 -14 32 C -28 36 -48 22 -48 6 Z"
+                              />
+                              <g clip-path="url(#bmo-sad-worried-clip)">
+                                <path
+                                  fill="#f7fffb"
+                                  stroke="#0a0a0a"
+                                  stroke-width="2"
+                                  stroke-linejoin="round"
+                                  d="M -54 -14 C -54 -32 -26 -42 0 -40 C 26 -42 54 -32 54 -14 L -54 -14 Z"
+                                />
+                                <ellipse cx="-24" cy="25" rx="26" ry="11" fill="#5fbf7e" />
+                              </g>
+                            </g>
+                          </g>
+                          <g class="bmo-sad-mouth-layer bmo-sad-mouth-layer--surprised">
+                            <g transform="translate(64 29) scale(0.86) translate(-64 -29)">
+                              <ellipse cx="64" cy="29" rx="14" ry="17" fill="#1a5f46" />
+                            </g>
+                          </g>
+                        </g>
+                        </g>
+                      </g>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+        <p class="bmo-intro-caption" id="bmo-intro-caption" aria-live="polite"></p>
+
+        <aside id="bmo-side-pane" class="side-pane" hidden></aside>
+      </div>
+    </div>
+
+    <div class="input-container">
+      <div class="ask-rotator" id="bmo-ask-rotator" aria-live="polite"></div>
+      <div class="bmo-input-dock-row">
+        <button
+          id="bmo-input-toggle"
+          class="input-toggle-btn"
+          title="Switch input mode"
+          type="button"
+        >
+          ⌨️
+        </button>
+        <div id="bmo-voice-bar" class="input-bar">
+          <div class="mic-status">
+            <button id="bmo-record" type="button" title="Voice input">🎧</button>
+            <span id="bmo-status" class="status idle">Idle</span>
+          </div>
+          <div class="wave-container">
+            <canvas id="bmo-waveform"></canvas>
+          </div>
+          <button id="bmo-ptt" class="ptt-btn" type="button">🎙️</button>
+          <span
+            id="bmo-server-status-inline"
+            class="server-status offline mobile-only"
+          >
+            🔴 Offline
+          </span>
+        </div>
+        <div id="bmo-keyboard-bar" class="input-bar hidden">
+          <input
+            id="bmo-text-input"
+            type="text"
+            placeholder="Type a message…"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="bmo-send-text" type="button" title="Send message">➤</button>
+        </div>
+      </div>
+    </div>
+
+    <audio id="bmo-audio" preload="auto" crossorigin="anonymous"></audio>
+    <div class="bmo-bottom-right-tools" aria-label="Quick tools">
+      <button
+        type="button"
+        id="bmo-productivity-mode"
+        class="productivity-mode-btn"
+        title="Productivity mode — music panel"
+      >
+        Music
+      </button>
+    </div>
+    <div class="bmo-bottom-left-tools" aria-label="Settings tools">
+      <button type="button" id="bmo-settings-open" class="vera-settings-fab" title="Open settings">
+        Settings
+      </button>
+      <div class="bmo-mode-guide" aria-label="Input mode guide">
+        <button type="button" class="bmo-mode-guide-minimize" aria-label="Minimize input mode guide">-</button>
+        <button type="button" class="bmo-mode-guide-restore" aria-label="Expand input mode guide">☰</button>
+        <p><strong>🎧 Continuous Listening</strong><br>Best with headphones or AirPods so VERA's voice does not echo back into the mic.</p>
+        <p><strong>🎙️ Push-to-Talk</strong><br>Works without headphones. Press to speak, then VERA listens and responds one turn at a time.</p>
+        <p><strong>⌨️ Keyboard</strong><br>Type when voice is inconvenient, noisy, or unavailable.</p>
+      </div>
+    </div>
+  </main>
+</section>
+
+<!-- =========================
+     INTRO + NAV + SCROLL + TYPE LOGIC
+========================= -->
+<script>
+  /* =========================
+     DOM REFERENCES
+  ========================= */
+
+  const intro = document.getElementById("intro");
+  if (intro) {
+    document.body.classList.add("intro-lock");
+  }
+  const introVideo = document.getElementById("intro-video");
+  const skipBtn = document.getElementById("skip-intro");
+  const soundBtn = document.getElementById("enable-sound");
+  soundBtn?.addEventListener("click", unlockAudio);
+  skipBtn?.addEventListener("click", unlockAudio);
+  const disclaimer = document.querySelector(".intro-disclaimer");
+
+  const home = document.getElementById("home");
+  const bmoLoadingScreen = document.getElementById("bmo-loading-screen");
+  const bmoPage = document.getElementById("bmo-page");
+  const veraApp = document.getElementById("vera-app");
+  const veraWorkModeBtn = document.getElementById("vera-work-mode");
+  const bmoLoadingDotsEl = document.querySelector(".bmo-loading-dots");
+
+  const navHome = document.getElementById("nav-home");
+  const navAboutVera = document.getElementById("nav-about-vera");
+  const modeGuides = Array.from(document.querySelectorAll(".bmo-mode-guide"));
+
+  const aboutVeraSection = document.getElementById("about-vera");
+  const typedEl = document.getElementById("typed-text");
+
+  const bgVideo = document.getElementById("bg-video");
+
+  const bgMusic = document.getElementById("bg-music");
+  /* =========================
+     GLOBAL CONFIG
+  ========================= */
+
+  const INTRO_SEEN_KEY = "vera_intro_seen_session";
+  const HOME_HERO_ANIM_SEEN_KEY = "vera_home_hero_anim_seen_session";
+  const AUDIO_UNLOCKED_KEY = "vera_audio_unlocked_session";
+
+  const MAX_SCROLL = 700;
+  const BASE_BRIGHTNESS = 0.3;
+  const DARK_RANGE = 0.25;
+  let audioUnlocked = sessionStorage.getItem(AUDIO_UNLOCKED_KEY) === "true";
+  let bmoLoadingDotsInterval = null;
+
+  function stopBmoIntro() {
+    bmoPage?.classList.remove("bmo-mouth-active");
+    document.getElementById("bmo-smile-svg")?.removeAttribute("data-bmo-tts-emotion");
+    document.getElementById("bmo-smile-svg")?.removeAttribute("data-bmo-tts-face-track");
+    const cap = document.getElementById("bmo-intro-caption");
+    if (cap) {
+      cap.textContent = "";
+    }
+  }
+
+  function startBmoLoadingDots() {
+    if (!bmoLoadingDotsEl) return;
+    const frames = ["", ".", "..", "..."];
+    let frameIndex = 0;
+
+    if (bmoLoadingDotsInterval) {
+      clearInterval(bmoLoadingDotsInterval);
+    }
+
+    bmoLoadingDotsEl.textContent = frames[0];
+    bmoLoadingDotsInterval = setInterval(() => {
+      frameIndex = (frameIndex + 1) % frames.length;
+      bmoLoadingDotsEl.textContent = frames[frameIndex];
+    }, 400);
+  }
+
+  function stopBmoLoadingDots() {
+    if (bmoLoadingDotsInterval) {
+      clearInterval(bmoLoadingDotsInterval);
+      bmoLoadingDotsInterval = null;
+    }
+    if (bmoLoadingDotsEl) {
+      bmoLoadingDotsEl.textContent = "";
+    }
+  }
+
+  async function unlockAudio() {
+    if (audioUnlocked) return true;
+
+    try {
+      bgMusic.volume = 0;
+      await bgMusic.play();
+      bgMusic.pause();
+      bgMusic.currentTime = 0;
+      bgMusic.volume = BASE_MUSIC_VOLUME;
+      audioUnlocked = true;
+      sessionStorage.setItem(AUDIO_UNLOCKED_KEY, "true");
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  /* Disable browser scroll restore */
+  if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+  }
+
+  /* =========================
+     INTRO LOGIC
+  ========================= */
+
+/* =========================
+   TITLE FLASH TRIGGER
+========================= */
+
+function triggerTitleFlash() {
+  const title = document.querySelector(".title-text");
+  if (!title) return;
+
+  // Reset animation so it can replay cleanly
+  title.classList.remove("flash");
+  void title.offsetWidth; // force reflow
+  title.classList.add("flash");
+}
+
+function revealHomeLaunchButtonAfterTitle() {
+  const title = document.querySelector(".title-text");
+  const launchBtn = document.getElementById("launch-vera-home");
+  if (!title || !launchBtn) return;
+
+  launchBtn.classList.remove("visible");
+  void launchBtn.offsetWidth;
+
+  title.addEventListener(
+    "animationend",
+    () => {
+      launchBtn.classList.add("visible");
+    },
+    { once: true }
+  );
+}
+
+function showHomeLanding(options = {}) {
+  const animateHero = true;
+  home.hidden = false;
+  document.body.classList.remove("app-open", "bmo-open", "vera-mode");
+  const title = document.querySelector(".title-text");
+  const launchBtn = document.getElementById("launch-vera-home");
+  if (title && launchBtn) {
+    if (animateHero) {
+      title.style.opacity = "";
+      title.style.transform = "";
+      title.style.letterSpacing = "";
+      triggerTitleFlash();
+      revealHomeLaunchButtonAfterTitle();
+      sessionStorage.setItem(HOME_HERO_ANIM_SEEN_KEY, "true");
+    } else {
+      title.classList.remove("flash");
+      title.style.opacity = "1";
+      title.style.transform = "translateY(0)";
+      title.style.letterSpacing = "0.18em";
+      launchBtn.classList.add("visible");
+    }
+  }
+  void resumeHomeMusic();
+  syncMusicToggleState();
+}
+
+/* =========================
+   INTRO LOGIC (FINAL)
+========================= */
+
+function hideIntro() {
+  // fade disclaimer too
+  disclaimer?.classList.add("hidden");
+
+  intro.style.transition = "opacity 0.8s ease";
+  intro.style.opacity = "0";
+
+  setTimeout(() => {
+    intro.remove();
+    document.body.classList.remove("intro-lock");
+    sessionStorage.setItem(INTRO_SEEN_KEY, "true");
+    showHomeLanding();
+  }, 800);
+}
+
+soundBtn.onclick = () => {
+  introVideo.muted = false;
+  introVideo.play();
+  soundBtn.remove();
+
+  // fade disclaimer when trailer starts
+  disclaimer?.classList.add("hidden");
+};
+
+skipBtn.onclick = hideIntro;
+introVideo.onended = hideIntro;
+
+/* =========================
+   RETURN VISITS / REFRESH
+========================= */
+
+if (sessionStorage.getItem(INTRO_SEEN_KEY)) {
+  intro.remove();
+  document.body.classList.remove("intro-lock");
+
+  // 🔑 slight delay ensures layout + CSS are ready
+  setTimeout(showHomeLanding, 60);
+}
+
+  /* =========================
+     NAVIGATION
+  ========================= */
+
+  // Scroll to About VERA
+  navAboutVera.onclick = () => {
+    aboutVeraSection.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  };
+
+
+  // Logo reload (file-safe)
+  navHome.onclick = (e) => {
+    e.preventDefault();
+    window.location.reload();
+  };
+
+  /* =========================
+     SCROLL-BASED BACKGROUND
+  ========================= */
+
+  let ticking = false;
+
+  window.addEventListener("scroll", () => {
+    if (document.body.classList.contains("app-open")) return;
+
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        const progress = Math.min(window.scrollY / MAX_SCROLL, 1);
+
+        /* ----- VIDEO DARKEN ----- */
+        let darkT = progress;
+        darkT = darkT * darkT * (3 - 2 * darkT); // smoothstep
+
+        const brightness =
+          Math.max(BASE_BRIGHTNESS - darkT * DARK_RANGE, 0.15);
+
+        bgVideo.style.setProperty("--v-brightness", brightness);
+
+        /* ----- VIDEO FADE ----- */
+        const videoOpacity = Math.max(1 - progress * 1.2, 0);
+        bgVideo.style.opacity = videoOpacity;
+
+        /* ----- GRADIENT MORPH ----- */
+        let gradT = 0;
+        if (progress > 0.6) {
+          gradT = (progress - 0.6) / 0.4;
+          gradT = gradT * gradT;
+        }
+
+        const start = { r: 3, g: 6, b: 10 };
+        const endTop = { r: 4, g: 8, b: 14 };
+        const endBottom = { r: 8, g: 18, b: 32 };
+
+        const lerp = (a, b) => Math.round(a + (b - a) * gradT);
+
+        document.body.style.setProperty("--g1-r", lerp(start.r, endTop.r));
+        document.body.style.setProperty("--g1-g", lerp(start.g, endTop.g));
+        document.body.style.setProperty("--g1-b", lerp(start.b, endTop.b));
+
+        document.body.style.setProperty("--g2-r", lerp(start.r, endBottom.r));
+        document.body.style.setProperty("--g2-g", lerp(start.g, endBottom.g));
+        document.body.style.setProperty("--g2-b", lerp(start.b, endBottom.b));
+
+        ticking = false;
+      });
+
+      ticking = true;
+    }
+  });
+
+  /* =========================
+     TYPING ANIMATION
+  ========================= */
+const HEADLINE_TEXT = "VERA, a personal AI agent";
+const headlineEl = document.getElementById("typed-headline");
+const heroParagraph = document.querySelector("#about-vera .hero-text");
+const launchVeraHomeBtn = document.getElementById("launch-vera-home");
+const veraAskRotatorEl = document.getElementById("vera-ask-rotator");
+const bmoAskRotatorEl = document.getElementById("bmo-ask-rotator");
+
+const ASK_ROTATOR_LINES = [
+  { text: "\"Hey Vera, can you hear me?\"", isPrompt: true },
+  { text: "\"What time is it?\"", isPrompt: true },
+  { text: "\"How many days until Christmas?\"", isPrompt: true },
+  { text: "\"What's on the news today?\"", isPrompt: true },
+  { text: "\"What's Apple's stock price?\"", isPrompt: true },
+  { text: "Sign in with Spotify, then try: \"Play Feather by Sabrina Carpenter\".", isPrompt: false },
+  { text: "Press on the headset to mute and deafen VERA.", isPrompt: false },
+  { text: "\"Tease me\"", isPrompt: true },
+  { text: "While VERA is speaking, interrupt with: \"Can you mute?\"", isPrompt: false }
+];
+
+let askRotatorIndex = 0;
+let askRotatorTimer = null;
+let askRotatorEnabled = true;
+
+function renderAskRotatorLine() {
+  const entry = ASK_ROTATOR_LINES[askRotatorIndex];
+  const line = entry.isPrompt ? `Try asking: ${entry.text}` : entry.text;
+  if (veraAskRotatorEl) {
+    veraAskRotatorEl.textContent = line;
+  }
+  if (bmoAskRotatorEl) {
+    bmoAskRotatorEl.textContent = line;
+  }
+  scheduleAskRotatorLayoutSync();
+}
+
+function startAskRotator() {
+  if (!askRotatorEnabled) return;
+  if (askRotatorTimer) return;
+  renderAskRotatorLine();
+  askRotatorTimer = setInterval(() => {
+    askRotatorIndex = (askRotatorIndex + 1) % ASK_ROTATOR_LINES.length;
+    renderAskRotatorLine();
+  }, 5000);
+}
+
+function restartAskRotatorFromFirstLine() {
+  if (askRotatorTimer) {
+    clearInterval(askRotatorTimer);
+    askRotatorTimer = null;
+  }
+  askRotatorIndex = 0;
+  startAskRotator();
+}
+
+function stopAskRotator() {
+  if (!askRotatorTimer) return;
+  clearInterval(askRotatorTimer);
+  askRotatorTimer = null;
+}
+
+let headlineIndex = 0;
+let typingStarted = false; // 🔑 THIS WAS MISSING
+const heroLabel = document.getElementById("enter-vera");
+heroLabel?.addEventListener("click", unlockAudio);
+launchVeraHomeBtn?.addEventListener("click", async () => {
+  await unlockAudio();
+  startBootSequence();
+});
+
+function startTyping() {
+  if (typingStarted) return;
+  typingStarted = true;
+
+  const interval = setInterval(() => {
+    headlineEl.textContent += HEADLINE_TEXT[headlineIndex];
+    headlineIndex++;
+
+    if (headlineIndex >= HEADLINE_TEXT.length) {
+      clearInterval(interval);
+
+      // reveal paragraph using existing patch-notes animation
+      heroLabel.classList.add("visible");
+      heroParagraph.classList.add("visible");
+    }
+  }, 45);
+}
+
+  /* Trigger typing when About section enters view */
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) {
+        startTyping();
+      }
+    },
+    { threshold: 0.4 }
+  );
+
+  function triggerTitleFlash() {
+    const title = document.querySelector(".title-text");
+    if (!title) return;
+    title.classList.remove("flash");
+    void title.offsetWidth;
+    title.classList.add("flash");
+  }
+  observer.observe(aboutVeraSection); // Disabled to auto-start typing on page load
+  const navAboutMe = document.getElementById("nav-about-me");
+  const aboutMeSection = document.getElementById("about-me");
+
+  navAboutMe.onclick = () => {
+    aboutMeSection.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  };
+
+  const navProjects = document.getElementById("nav-projects");
+  const projectsSection = document.getElementById("other-projects");
+
+  navProjects.onclick = () => {
+    projectsSection.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  };
+
+  const revealEls = document.querySelectorAll(".scroll-reveal");
+
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target); // reveal once
+        }
+      });
+    },
+    {
+      threshold: 0.25
+    }
+  );
+
+  revealEls.forEach(el => revealObserver.observe(el));
+  /* =========================
+    BACKGROUND MUSIC
+  ========================= */
+
+  const musicToggle = document.getElementById("music-toggle");
+
+  const BASE_MUSIC_VOLUME = 0.25;
+  const MUSIC_KEY = "vera_music_enabled";
+
+  function shouldPlayHomeMusic() {
+    return true;
+  }
+
+  function syncMusicToggleState() {
+    const isAudible =
+      !bgMusic.paused &&
+      !bgMusic.ended &&
+      bgMusic.volume > 0.001;
+    musicToggle.classList.toggle("active", isAudible);
+  }
+
+  async function resumeHomeMusic() {
+    if (!shouldPlayHomeMusic()) {
+      syncMusicToggleState();
+      return false;
+    }
+
+    const unlocked = await unlockAudio();
+    if (!unlocked) {
+      syncMusicToggleState();
+      return false;
+    }
+
+    try {
+      bgMusic.volume = BASE_MUSIC_VOLUME;
+      if (bgMusic.paused) {
+        await bgMusic.play();
+      }
+      syncMusicToggleState();
+      return true;
+    } catch (err) {
+      console.warn("Home music resume blocked:", err);
+      syncMusicToggleState();
+      return false;
+    }
+  }
+
+  bgMusic.volume = BASE_MUSIC_VOLUME;
+  bgMusic.loop = true;
+  bgMusic.addEventListener("play", syncMusicToggleState);
+  bgMusic.addEventListener("pause", syncMusicToggleState);
+  bgMusic.addEventListener("volumechange", syncMusicToggleState);
+
+  /* restore preference (but DO NOT autoplay sound) */
+  syncMusicToggleState();
+
+  const unlockOnFirstGesture = async () => {
+    const unlocked = await unlockAudio();
+    if (!unlocked) return;
+    syncMusicToggleState();
+  };
+
+  window.addEventListener("pointerdown", unlockOnFirstGesture, { once: true, passive: true });
+  window.addEventListener("keydown", unlockOnFirstGesture, { once: true });
+
+  /* user gesture REQUIRED */
+  musicToggle.onclick = async () => {
+    if (bgMusic.paused) {
+      localStorage.setItem(MUSIC_KEY, "true");
+      await resumeHomeMusic();
+    } else {
+      bgMusic.pause();
+      localStorage.setItem(MUSIC_KEY, "false");
+      syncMusicToggleState();
+    }
+  };
+
+  function exitVeraWorkMode() {
+    if (typeof window.layoutVeraWorkModePanels === "function") {
+      window.layoutVeraWorkModePanels(false);
+    }
+    if (typeof window.clearWorkModeReasoningPending === "function") {
+      window.clearWorkModeReasoningPending();
+    }
+    veraApp?.classList.remove("work-mode");
+    veraWorkModeBtn?.setAttribute("aria-pressed", "false");
+    if (typeof window.syncVeraHeaderDateTimeForWorkMode === "function") {
+      window.syncVeraHeaderDateTimeForWorkMode();
+    }
+    if (typeof window.ensureVeraVoiceUiActive === "function") {
+      void window.ensureVeraVoiceUiActive();
+    }
+  }
+
+  function enterVeraWorkMode() {
+    if (!veraApp || veraApp.hidden) return;
+    if (window.matchMedia("(max-width: 768px)").matches) return;
+    /* Apply work-mode before hideSidePanel so productivity/music can stay pinned and the side pane is not wiped. */
+    veraApp.classList.add("work-mode");
+    veraWorkModeBtn?.setAttribute("aria-pressed", "true");
+    if (typeof window.hideSidePanel === "function") {
+      window.hideSidePanel();
+    }
+    if (typeof window.layoutVeraWorkModePanels === "function") {
+      window.layoutVeraWorkModePanels(true);
+    }
+    if (typeof window.loadWorkModeChecklist === "function") {
+      window.loadWorkModeChecklist();
+    }
+    if (typeof window.hydrateWorkModeChecklistFromServer === "function") {
+      void window.hydrateWorkModeChecklistFromServer();
+    }
+    if (typeof window.ensureVeraVoiceUiActive === "function") {
+      void window.ensureVeraVoiceUiActive();
+    }
+    if (typeof window.syncVeraFlowVoiceDockLayoutClass === "function") {
+      window.syncVeraFlowVoiceDockLayoutClass();
+    }
+    if (typeof window.syncVeraHeaderDateTimeForWorkMode === "function") {
+      window.syncVeraHeaderDateTimeForWorkMode();
+    }
+  }
+
+  window.setVeraWorkMode = function setVeraWorkMode(on) {
+    if (!veraApp || veraApp.hidden) return false;
+    if (on) enterVeraWorkMode();
+    else exitVeraWorkMode();
+    return true;
+  };
+
+  if (window.matchMedia("(max-width: 768px)").matches) {
+    veraWorkModeBtn?.setAttribute("hidden", "");
+    veraWorkModeBtn?.setAttribute("aria-hidden", "true");
+  }
+
+  veraWorkModeBtn?.addEventListener("click", () => {
+    if (!veraApp || veraApp.hidden) return;
+    if (veraApp.classList.contains("work-mode")) {
+      exitVeraWorkMode();
+      return;
+    }
+    enterVeraWorkMode();
+  });
+
+  function openBmoPage() {
+    exitVeraWorkMode();
+    if (!bmoPage.hidden) {
+      return;
+    }
+    if (typeof window.resetVoiceUiToIdle === "function") {
+      window.resetVoiceUiToIdle();
+    }
+    veraApp?.classList.remove("vera-flow-voice-docked");
+    veraApp?.classList.remove("vera-flow-input-active");
+    veraApp.hidden = true;
+    home.hidden = true;
+    document.body.classList.remove("vera-mode");
+    document.body.classList.add("app-open", "bmo-open");
+    bmoLoadingScreen.hidden = false;
+    bmoLoadingScreen.classList.remove("fade-in");
+    bmoLoadingScreen.classList.add("fade-out");
+
+    requestAnimationFrame(() => {
+      bmoLoadingScreen.classList.remove("fade-out");
+      bmoLoadingScreen.classList.add("fade-in");
+    });
+    startBmoLoadingDots();
+
+    const bmoLoadingBar = bmoLoadingScreen.querySelector(".bmo-loading-bar");
+    if (bmoLoadingBar) {
+      bmoLoadingBar.style.animation = "none";
+      void bmoLoadingBar.offsetWidth;
+      bmoLoadingBar.style.animation = "";
+    }
+
+    setTimeout(() => {
+      bmoLoadingScreen.classList.add("fade-out");
+
+      setTimeout(() => {
+        bmoLoadingScreen.hidden = true;
+        bmoLoadingScreen.classList.remove("fade-in", "fade-out");
+        stopBmoLoadingDots();
+
+        bmoPage.hidden = false;
+        bmoPage.classList.add("fade-out");
+        bmoPage.classList.remove("bmo-animate-in");
+        stopBmoIntro();
+
+        requestAnimationFrame(() => {
+          bmoPage.classList.remove("fade-out");
+          bmoPage.classList.add("fade-in");
+          scheduleAskRotatorLayoutSync();
+          requestAnimationFrame(() => {
+            bmoPage.classList.add("bmo-animate-in");
+            syncAskRotatorVisibility({ resetSequence: true });
+            /* BMO canvas was hidden while on VERA — buffer was never sized; CSS stretch = blurry. */
+            requestAnimationFrame(() => {
+              window.dispatchEvent(new Event("resize"));
+            });
+            setTimeout(() => window.dispatchEvent(new Event("resize")), 80);
+            setTimeout(() => window.dispatchEvent(new Event("resize")), 400);
+          });
+        });
+      }, 260);
+    }, 4000);
+  }
+
+  function closeBmoPage() {
+    stopBmoIntro();
+    if (typeof window.resetVoiceUiToIdle === "function") {
+      window.resetVoiceUiToIdle();
+    }
+    bmoPage.classList.add("fade-out");
+
+    setTimeout(() => {
+      bmoPage.hidden = true;
+      bmoPage.classList.remove("fade-in", "fade-out", "bmo-animate-in");
+
+      bmoLoadingScreen.hidden = true;
+      bmoLoadingScreen.classList.remove("fade-in", "fade-out");
+      stopBmoLoadingDots();
+
+      document.body.classList.remove("app-open", "bmo-open");
+      document.body.classList.remove("vera-mode");
+
+      home.hidden = false;
+      home.classList.add("fade-out");
+      requestAnimationFrame(() => {
+        home.classList.remove("fade-out");
+        home.classList.add("fade-in");
+      });
+    }, 450);
+  }
+
+  document.getElementById("open-bmo-from-vera")?.addEventListener("click", openBmoPage);
+  /* =========================
+    MOBILE NAV LOGIC
+  ========================= */
+const caseButtons = document.querySelectorAll(".use-case-btn");
+const caseContents = document.querySelectorAll(".use-case-content");
+
+caseButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    const target = btn.dataset.case;
+
+    caseButtons.forEach(b => b.classList.remove("active"));
+    caseContents.forEach(c => c.classList.remove("active"));
+
+    btn.classList.add("active");
+    document.getElementById(`case-${target}`).classList.add("active");
+  });
+});
+
+const DEFAULT_CASE = "realtime";
+
+const defaultBtn = document.querySelector(
+  `.use-case-btn[data-case="${DEFAULT_CASE}"]`
+);
+const defaultPanel = document.getElementById(`case-${DEFAULT_CASE}`);
+
+if (defaultBtn && defaultPanel) {
+  defaultBtn.classList.add("active");
+  defaultPanel.classList.add("active");
+}
+
+const typeTitles = document.querySelectorAll(".type-title");
+
+function typeText(el, text, speed = 45) {
+  let i = 0;
+  el.textContent = "";
+
+  const interval = setInterval(() => {
+    el.textContent += text[i];
+    i++;
+
+    if (i >= text.length) {
+      clearInterval(interval);
+    }
+  }, speed);
+}
+
+const titleObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+
+      const el = entry.target;
+      const text = el.dataset.text;
+
+      // prevent retrigger
+      if (el.dataset.typed) return;
+      el.dataset.typed = "true";
+
+      typeText(el, text, 40);
+      titleObserver.unobserve(el);
+    });
+  },
+  { threshold: 0.6 }
+);
+
+typeTitles.forEach(el => titleObserver.observe(el));
+
+const patchCollapse = document.querySelector(".patch-collapse");
+const patchVersions = Array.from(document.querySelectorAll(".patch-version"));
+const PATCH_CLOSE_ANIM_MS = 430;
+
+function closePatchVersionWithAnimation(details) {
+  if (!details?.open || details.dataset.closing === "true") return;
+  details.dataset.closing = "true";
+  details.classList.remove("animate");
+
+  setTimeout(() => {
+    details.open = false;
+    details.dataset.closing = "false";
+  }, PATCH_CLOSE_ANIM_MS);
+}
+
+function closePatchCollapseWithAnimation() {
+  if (!patchCollapse?.open || patchCollapse.dataset.closing === "true") return;
+  patchCollapse.dataset.closing = "true";
+  patchCollapse.classList.remove("animate-versions");
+
+  patchVersions.forEach((version) => {
+    version.classList.remove("animate");
+    version.style.transitionDelay = "0ms";
+  });
+
+  setTimeout(() => {
+    patchVersions.forEach((version) => {
+      version.open = false;
+      version.dataset.closing = "false";
+    });
+    patchCollapse.open = false;
+    patchCollapse.dataset.closing = "false";
+  }, PATCH_CLOSE_ANIM_MS + 80);
+}
+
+const patchCollapseSummary = patchCollapse?.querySelector(":scope > summary");
+patchCollapseSummary?.addEventListener("click", (event) => {
+  if (!patchCollapse.open) return;
+  event.preventDefault();
+  closePatchCollapseWithAnimation();
+});
+
+patchCollapse.addEventListener("toggle", () => {
+  if (patchCollapse.open) {
+    const versions = patchCollapse.querySelectorAll(".patch-version");
+
+    versions.forEach((version, index) => {
+      version.style.transitionDelay = `${index * 120}ms`;
+    });
+
+    requestAnimationFrame(() => {
+      patchCollapse.classList.add("animate-versions");
+    });
+  } else {
+    patchCollapse.classList.remove("animate-versions");
+
+    const versions = patchCollapse.querySelectorAll(".patch-version");
+    versions.forEach(version => {
+      version.style.transitionDelay = "0ms";
+    });
+  }
+});
+patchVersions.forEach(details => {
+  const summary = details.querySelector(":scope > summary");
+  summary?.addEventListener("click", (event) => {
+    if (!details.open) return;
+    event.preventDefault();
+    closePatchVersionWithAnimation(details);
+  });
+
+  details.addEventListener("toggle", () => {
+    if (details.open) {
+      // small delay allows browser to complete layout
+      requestAnimationFrame(() => {
+        details.classList.add("animate");
+      });
+    } else {
+      details.classList.remove("animate");
+    }
+  });
+});
+const bootLoader = document.getElementById("boot-loader");
+const bootBar = document.getElementById("boot-bar");
+const bootPercent = document.getElementById("boot-percent");
+
+let currentProgress = 0;
+let bootPollInterval = null;
+let bootRevealTimer = null;
+
+function setProgress(value) {
+  const clamped = Math.max(0, Math.min(100, Math.round(value)));
+  currentProgress = clamped;
+  bootBar.style.width = clamped + "%";
+  bootPercent.textContent = clamped + "%";
+}
+
+let hitStarting = false;
+let appRevealed = false;
+
+function stopBootPolling() {
+  if (bootPollInterval) {
+    clearInterval(bootPollInterval);
+    bootPollInterval = null;
+  }
+}
+
+function scheduleBootReveal() {
+  if (appRevealed || bootRevealTimer) return;
+
+  stopBootPolling();
+  bootRevealTimer = setTimeout(() => {
+    setProgress(100);
+    bootRevealTimer = setTimeout(() => {
+      revealApp();
+      bootRevealTimer = null;
+    }, 500);
+  }, 500);
+}
+
+async function pollBootStatus() {
+  const state = await checkServer();
+
+  if (state === "offline") {
+    hitStarting = false;
+    setProgress(0);
+    return;
+  }
+
+  if (state === "starting") {
+    hitStarting = true;
+    /* +15 per tick @ 600ms ≈ same climb as +5 @ 200ms */
+    setProgress(Math.min(Math.max(currentProgress, 0) + 15, 50));
+    return;
+  }
+
+  if (state === "ready" && !appRevealed) {
+    if (bootRevealTimer) return;
+    setProgress(Math.max(currentProgress, 50));
+    scheduleBootReveal();
+  }
+}
+
+async function startBootSequence() {
+  if (bootLoader.classList.contains("active")) return;
+  try {
+    bgMusic.pause();
+    bgMusic.currentTime = 0;
+  } catch (_) {}
+  syncMusicToggleState();
+  appRevealed = false;
+  stopBootPolling();
+  document.body.classList.add("vera-mode");
+  document.body.classList.remove("bmo-open");
+  home.hidden = true;
+  bootLoader.classList.add("active");
+  setProgress(0);
+  hitStarting = false;
+  if (bootRevealTimer) {
+    clearTimeout(bootRevealTimer);
+    bootRevealTimer = null;
+  }
+
+  await pollBootStatus();
+  if (!appRevealed) {
+    bootPollInterval = setInterval(pollBootStatus, 600);
+  }
+}
+
+function revealApp() {
+  if (appRevealed) return;
+  appRevealed = true;
+
+  setTimeout(() => {
+    exitVeraWorkMode();
+    if (typeof window.resetVoiceUiToIdle === "function") {
+      window.resetVoiceUiToIdle();
+    }
+    /* Do not call resetVeraSessionAndUi here: it assigns a new session id and clears the chat log,
+       which wipes client-restored Voice UI history right after reload/boot reveal. */
+    bootLoader.classList.remove("active");
+    bmoPage.hidden = true;
+    veraApp.hidden = false;
+    veraApp.classList.remove("fade-out");
+    document.body.classList.add("app-open");
+    document.body.classList.remove("bmo-open");
+    document.body.classList.add("vera-mode");
+
+    requestAnimationFrame(() => {
+      veraApp.classList.add("fade-in");
+      scheduleAskRotatorLayoutSync();
+      syncAskRotatorVisibility({ resetSequence: true });
+      requestAnimationFrame(() => {
+        window.dispatchEvent(new Event("resize"));
+        if (typeof window.ensureVeraVoiceUiActive === "function") {
+          void window.ensureVeraVoiceUiActive();
+        }
+      });
+    });
+  }, 500);
+}
+
+function goHomeFromApp() {
+  home.hidden = false;
+  home.classList.add("fade-out");
+  requestAnimationFrame(() => {
+    home.classList.remove("fade-out");
+    home.classList.add("fade-in");
+  });
+  window.scrollTo({ top: 0 });
+  setTimeout(() => {
+    showHomeLanding();
+  }, 150);
+  syncMusicToggleState();
+}
+
+document.getElementById("return-home").onclick = async () => {
+  stopBmoIntro();
+  if (typeof window.resetVoiceUiToIdle === "function") {
+    window.resetVoiceUiToIdle();
+  }
+  bmoPage.classList.add("fade-out");
+
+  setTimeout(() => {
+    bmoPage.hidden = true;
+    bmoPage.classList.remove("fade-out", "fade-in", "bmo-animate-in");
+
+    document.body.classList.remove("bmo-open");
+    document.body.classList.add("app-open");
+    document.body.classList.add("vera-mode");
+
+    veraApp.hidden = false;
+    veraApp.classList.remove("fade-out");
+    veraApp.classList.add("fade-in");
+
+    window.dispatchEvent(new Event("resize"));
+    if (typeof window.ensureVeraVoiceUiActive === "function") {
+      void window.ensureVeraVoiceUiActive();
+    }
+  }, 600);
+};
+
+document.getElementById("return-home-vera").onclick = async () => {
+  exitVeraWorkMode();
+  await resumeHomeMusic();
+
+  if (typeof window.resetVoiceUiToIdle === "function") {
+    window.resetVoiceUiToIdle();
+  }
+
+  veraApp.classList.add("fade-out");
+
+  setTimeout(() => {
+    veraApp.hidden = true;
+    veraApp.classList.remove("fade-out", "fade-in");
+
+    document.body.classList.remove("app-open");
+    document.body.classList.remove("bmo-open");
+    goHomeFromApp();
+  }, 600);
+};
+
+let startupTypingOuterTimer = null;
+let startupTypingCharTimer = null;
+let startupAudioScheduleTimer = null;
+
+function clearStartupTypingTimers() {
+  if (startupTypingOuterTimer != null) {
+    clearTimeout(startupTypingOuterTimer);
+    startupTypingOuterTimer = null;
+  }
+  if (startupTypingCharTimer != null) {
+    clearTimeout(startupTypingCharTimer);
+    startupTypingCharTimer = null;
+  }
+  if (startupAudioScheduleTimer != null) {
+    clearTimeout(startupAudioScheduleTimer);
+    startupAudioScheduleTimer = null;
+  }
+}
+
+/** Legacy hook kept for compatibility. Startup line/audio are disabled. */
+function cancelStartupTypingForVoiceEntry() {
+  clearStartupTypingTimers();
+}
+
+window.cancelStartupTypingForVoiceEntry = cancelStartupTypingForVoiceEntry;
+
+function typeStartup(options = {}) {
+  return;
+}
+
+function wireModeGuideToggle() {
+  modeGuides.forEach((guide) => {
+    const minimizeBtn = guide.querySelector(".bmo-mode-guide-minimize");
+    const restoreBtn = guide.querySelector(".bmo-mode-guide-restore");
+    if (!minimizeBtn || !restoreBtn) return;
+
+    minimizeBtn.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      guide.classList.add("is-collapsed");
+    });
+
+    restoreBtn.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      guide.classList.remove("is-collapsed");
+    });
+  });
+}
+
+function getActiveInputBar(prefix) {
+  const keyboardBar = document.getElementById(`${prefix}-keyboard-bar`);
+  const voiceBar = document.getElementById(`${prefix}-voice-bar`);
+  if (prefix === "bmo") {
+    const bmoVisibleBar = document.querySelector("#bmo-page .bmo-input-dock-row .input-bar:not(.hidden)");
+    if (bmoVisibleBar) return bmoVisibleBar;
+  }
+  return keyboardBar && !keyboardBar.classList.contains("hidden")
+    ? keyboardBar
+    : voiceBar;
+}
+
+function syncAskRotatorLayout() {
+  ["vera", "bmo"].forEach((prefix) => {
+    const askEl = document.getElementById(`${prefix}-ask-rotator`);
+    const container = askEl?.closest(".input-container");
+    if (!askEl || !container) return;
+
+    const activeBar = getActiveInputBar(prefix);
+    if (!activeBar) return;
+
+    const barRect = activeBar.getBoundingClientRect();
+    const containerRect = container.getBoundingClientRect();
+    if (!barRect.width) return;
+
+    const centerX = barRect.left - containerRect.left + barRect.width / 2;
+    askEl.style.left = `${Math.round(centerX)}px`;
+    askEl.style.width = `${Math.round(barRect.width)}px`;
+  });
+}
+
+const askRotatorRevealTimers = new Map();
+const askRotatorHasRevealed = new Map();
+
+function parseMaxCssTimeMs(value) {
+  if (!value) return 0;
+  return value
+    .split(",")
+    .map((part) => part.trim())
+    .map((part) => {
+      if (!part) return 0;
+      if (part.endsWith("ms")) return Number.parseFloat(part) || 0;
+      if (part.endsWith("s")) return (Number.parseFloat(part) || 0) * 1000;
+      return 0;
+    })
+    .reduce((max, n) => Math.max(max, n), 0);
+}
+
+function revealAskRotatorAfterBarAnimation(prefix, options = {}) {
+  const resetSequence = Boolean(options.resetSequence);
+  const askEl = document.getElementById(`${prefix}-ask-rotator`);
+  const pageEl = document.getElementById(prefix === "bmo" ? "bmo-page" : "vera-app");
+  const activeBar = getActiveInputBar(prefix);
+  if (!askEl || !activeBar || !pageEl || pageEl.hidden) return;
+  if (!askRotatorEnabled) {
+    const oldTimer = askRotatorRevealTimers.get(prefix);
+    if (oldTimer) clearTimeout(oldTimer);
+    askRotatorRevealTimers.delete(prefix);
+    askEl.classList.remove("visible");
+    return;
+  }
+
+  if (resetSequence) {
+    askRotatorHasRevealed.set(prefix, false);
+  }
+
+  if (askRotatorHasRevealed.get(prefix) && !resetSequence) {
+    syncAskRotatorLayout();
+    if (!askRotatorTimer) {
+      startAskRotator();
+    }
+    return;
+  }
+
+  const oldTimer = askRotatorRevealTimers.get(prefix);
+  if (oldTimer && !resetSequence) {
+    return;
+  }
+  if (oldTimer) {
+    clearTimeout(oldTimer);
+  }
+  askEl.classList.remove("visible");
+
+  const computed = getComputedStyle(activeBar);
+  const animMs =
+    parseMaxCssTimeMs(computed.animationDuration) +
+    parseMaxCssTimeMs(computed.animationDelay);
+  const transMs =
+    parseMaxCssTimeMs(computed.transitionDuration) +
+    parseMaxCssTimeMs(computed.transitionDelay);
+  let waitMs = Math.max(animMs, transMs, 0);
+
+  // BMO uses delayed dock/container animation on page enter; ensure reveal waits for it.
+  if (prefix === "bmo") {
+    const container = askEl.closest(".input-container");
+    if (container) {
+      const c = getComputedStyle(container);
+      const containerAnimMs =
+        parseMaxCssTimeMs(c.animationDuration) + parseMaxCssTimeMs(c.animationDelay);
+      waitMs = Math.max(waitMs, containerAnimMs);
+    }
+  }
+
+  const timer = setTimeout(() => {
+    syncAskRotatorLayout();
+    askEl.classList.add("visible");
+    askRotatorHasRevealed.set(prefix, true);
+    if (resetSequence) {
+      restartAskRotatorFromFirstLine();
+    } else if (!askRotatorTimer) {
+      startAskRotator();
+    }
+    askRotatorRevealTimers.delete(prefix);
+  }, waitMs > 0 ? waitMs + 40 : 40);
+  askRotatorRevealTimers.set(prefix, timer);
+}
+
+function syncAskRotatorVisibility(options = {}) {
+  if (!askRotatorEnabled) {
+    stopAskRotator();
+    ["vera", "bmo"].forEach((prefix) => {
+      const askEl = document.getElementById(`${prefix}-ask-rotator`);
+      if (askEl) askEl.classList.remove("visible");
+      const oldTimer = askRotatorRevealTimers.get(prefix);
+      if (oldTimer) clearTimeout(oldTimer);
+      askRotatorRevealTimers.delete(prefix);
+    });
+    return;
+  }
+  ["vera", "bmo"].forEach((prefix) => {
+    revealAskRotatorAfterBarAnimation(prefix, options);
+  });
+}
+
+window.setAskRotatorEnabled = function setAskRotatorEnabled(on) {
+  askRotatorEnabled = on !== false;
+  if (!askRotatorEnabled) {
+    syncAskRotatorVisibility();
+    return;
+  }
+  syncAskRotatorVisibility({ resetSequence: true });
+};
+
+window.isAskRotatorEnabled = function isAskRotatorEnabled() {
+  return askRotatorEnabled;
+};
+
+function scheduleAskRotatorLayoutSync() {
+  requestAnimationFrame(() => {
+    syncAskRotatorLayout();
+    setTimeout(syncAskRotatorLayout, 80);
+    setTimeout(syncAskRotatorLayout, 260);
+    setTimeout(syncAskRotatorLayout, 900);
+    setTimeout(syncAskRotatorLayout, 3000);
+  });
+}
+
+function wireInputModeToggles() {
+  ["vera", "bmo"].forEach((prefix) => {
+    const toggleBtn = document.getElementById(`${prefix}-input-toggle`);
+    const voiceBar = document.getElementById(`${prefix}-voice-bar`);
+    const keyboardBar = document.getElementById(`${prefix}-keyboard-bar`);
+    if (!toggleBtn || !voiceBar || !keyboardBar) return;
+    toggleBtn.addEventListener("click", () => {
+      if (typeof window.ensureChatStartedLayout === "function") {
+        window.ensureChatStartedLayout();
+      }
+      const keyboardVisible = !keyboardBar.classList.contains("hidden");
+      const showKeyboard = !keyboardVisible;
+      voiceBar.classList.toggle("hidden", showKeyboard);
+      keyboardBar.classList.toggle("hidden", !showKeyboard);
+      toggleBtn.textContent = showKeyboard ? "🎙️" : "⌨️";
+      if (showKeyboard) {
+        document.getElementById(`${prefix}-text-input`)?.focus();
+      }
+      if (prefix === "vera" && typeof window.syncVeraFlowVoiceDockLayoutClass === "function") {
+        window.syncVeraFlowVoiceDockLayoutClass();
+      }
+      scheduleAskRotatorLayoutSync();
+      revealAskRotatorAfterBarAnimation(prefix);
+    });
+  });
+}
+
+wireInputModeToggles();
+scheduleAskRotatorLayoutSync();
+syncAskRotatorVisibility({ resetSequence: true });
+wireModeGuideToggle();
+
+function positionGuideNearTarget(itemSelector, targetSelector, gap = 18) {
+  const item = document.querySelector(itemSelector);
+  const target = document.querySelector(targetSelector);
+  if (!item || !target) return;
+
+  const targetRect = target.getBoundingClientRect();
+  const itemWidth = item.offsetWidth || 220;
+  const left = Math.max(
+    16,
+    Math.min(
+      window.innerWidth - itemWidth - 16,
+      targetRect.left + targetRect.width / 2 - itemWidth / 2
+    )
+  );
+
+  item.style.left = `${left}px`;
+  item.style.top = `${targetRect.bottom + gap}px`;
+}
+
+function positionGuideTargets() {
+  if (document.body.classList.contains("bmo-open")) {
+    positionGuideNearTarget(".guide-headset", "#bmo-record");
+    positionGuideNearTarget(".guide-ptt", "#bmo-ptt");
+  } else {
+    positionGuideNearTarget(".guide-headset", "#vera-record");
+    positionGuideNearTarget(".guide-ptt", "#vera-ptt");
+  }
+}
+
+window.addEventListener("resize", () => {
+  scheduleAskRotatorLayoutSync();
+  ["vera-guide", "bmo-guide"].forEach((id) => {
+    const guide = document.getElementById(id);
+    if (guide?.classList.contains("show")) positionGuideTargets();
+  });
+});
+
+if (typeof ResizeObserver !== "undefined") {
+  const askLayoutObserver = new ResizeObserver(() => {
+    scheduleAskRotatorLayoutSync();
+  });
+  ["vera-voice-bar", "vera-keyboard-bar", "bmo-voice-bar", "bmo-keyboard-bar"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) askLayoutObserver.observe(el);
+  });
+}
+
+document.addEventListener("click", () => {
+  const bmo = document.body.classList.contains("bmo-open");
+  const guide = document.getElementById(bmo ? "bmo-guide" : "vera-guide");
+  const seenKey = bmo ? "bmo_seen_guide" : "vera_seen_guide";
+  if (!guide) return;
+
+  if (!guide.classList.contains("show")) return;
+
+  guide.classList.remove("show");
+
+  setTimeout(() => {
+    guide.classList.add("hidden");
+  }, 350);
+
+  sessionStorage.setItem(seenKey, "true");
+});
+</script>
+
+<div id="vera-user-sign-in-modal" class="vera-user-sign-in-overlay" hidden>
+  <div
+    class="vera-user-sign-in-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="vera-sign-in-title"
+  >
+    <h2 id="vera-sign-in-title">Sign in</h2>
+    <label class="vera-sign-in-label">
+      Username
+      <input type="text" id="vera-sign-in-username" name="username" autocomplete="username" />
+    </label>
+    <label class="vera-sign-in-label">
+      Password
+      <input
+        type="password"
+        id="vera-sign-in-password"
+        name="password"
+        autocomplete="current-password"
+      />
+    </label>
+    <p id="vera-sign-in-error" class="vera-sign-in-error" hidden></p>
+    <div class="vera-sign-in-actions">
+      <button type="button" id="vera-sign-in-submit">Sign in</button>
+      <button type="button" id="vera-sign-in-cancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="vera-settings-modal" class="vera-settings-modal" hidden>
+  <div class="vera-settings-card" role="dialog" aria-modal="true" aria-labelledby="vera-settings-title">
+    <div class="vera-settings-header">
+      <h2 id="vera-settings-title">Settings</h2>
+      <button type="button" id="vera-settings-close" class="vera-settings-close" aria-label="Close settings">✕</button>
+    </div>
+
+    <section class="vera-settings-section">
+      <h3>Universal</h3>
+
+      <div class="vera-settings-row">
+        <label for="vera-setting-silence" class="vera-settings-label">Silence time after ASR</label>
+        <input id="vera-setting-silence" type="range" min="0" max="2" step="1" value="1" />
+        <div class="vera-settings-range-labels"><span>1.0s</span><span>1.3s</span><span>1.6s</span></div>
+      </div>
+
+      <div class="vera-settings-row">
+        <div class="vera-settings-label">ASR mode</div>
+        <div class="vera-settings-radio-row" role="radiogroup" aria-label="ASR mode">
+          <button type="button" id="vera-setting-asr-streaming" class="vera-settings-radio" data-asr-mode="streaming" aria-pressed="true">
+            <span class="dot" aria-hidden="true"></span> ASR streaming
+          </button>
+          <button type="button" id="vera-setting-asr-single" class="vera-settings-radio" data-asr-mode="single" aria-pressed="false">
+            <span class="dot" aria-hidden="true"></span> Single ASR pipeline
+          </button>
+        </div>
+      </div>
+
+      <div class="vera-settings-row">
+        <button type="button" id="vera-setting-reset-session" class="vera-settings-danger-btn">Reset session</button>
+      </div>
+    </section>
+
+    <section class="vera-settings-section">
+      <h3>Main Streaming ASR (Experimental)</h3>
+
+      <div class="vera-settings-row">
+        <label for="vera-setting-main-partial-min" class="vera-settings-label">Min chars before showing partial</label>
+        <input id="vera-setting-main-partial-min" type="range" min="0" max="4" step="1" value="2" />
+        <div class="vera-settings-range-labels"><span>5</span><span>8</span><span>10</span><span>12</span><span>15</span></div>
+      </div>
+    </section>
+
+    <section class="vera-settings-section">
+      <h3>Work Mode</h3>
+      <div class="vera-settings-row vera-settings-toggle-row">
+        <span class="vera-settings-label">Text guide rotator</span>
+        <button type="button" id="vera-setting-text-guide-rotator" class="vera-settings-toggle" aria-pressed="true" title="Show rotating text guide above input">
+          <span class="knob"></span>
+        </button>
+      </div>
+      <div class="vera-settings-row vera-settings-toggle-row">
+        <span class="vera-settings-label">Mute VERA in work mode</span>
+        <button type="button" id="vera-setting-workmode-mute" class="vera-settings-toggle" aria-pressed="false" title="Mute VERA in work mode only">
+          <span class="knob"></span>
+        </button>
+      </div>
+    </section>
+    <div class="vera-settings-actions">
+      <button type="button" id="vera-settings-save" class="vera-settings-save-btn">Save settings</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  if (typeof window === "undefined") return;
+  try {
+    if (window.VERA_LOCAL_BACKEND_ORIGIN) return;
+    var m = document.querySelector('meta[name="vera-local-backend-origin"]');
+    if (m && String(m.content || "").trim()) return;
+    var o = location.origin;
+    var local =
+      /^(https?:\/\/)(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i.test(o);
+    if (local || o === "null" || (o && o.startsWith("file:"))) return;
+    if (o && !o.startsWith("file:")) {
+      window.VERA_LOCAL_BACKEND_ORIGIN = "https://vera-api.vera-api-ned.workers.dev";
+    }
+  } catch (e) {}
+})();
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="app.js?v=22"></script>
+</body>
+</html>
+
